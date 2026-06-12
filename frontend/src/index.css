@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans text-spa-black antialiased;
+    background-color: #FFFFFF;
+  }
+  h1, h2, h3, h4, h5 { @apply font-serif; }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
+           bg-gold text-white font-medium text-sm tracking-wide
+           hover:bg-gold-dark transition-all duration-300 shadow-gold
+           hover:shadow-lg hover:-translate-y-0.5 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
+           border-2 border-gold text-gold font-medium text-sm tracking-wide
+           hover:bg-gold hover:text-white transition-all duration-300
+           hover:-translate-y-0.5 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full
+           text-spa-black font-medium text-sm tracking-wide border border-gray-200
+           hover:border-gold hover:text-gold transition-all duration-200;
+  }
+  .card-luxury {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-luxury
+           transition-all duration-300 hover:-translate-y-1 overflow-hidden;
+  }
+  .section-title {
+    @apply text-4xl md:text-5xl font-serif font-semibold text-spa-black mb-4 leading-tight;
+  }
+  .section-subtitle {
+    @apply text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed;
+  }
+  .gold-line {
+    @apply w-16 h-0.5 bg-gold mx-auto my-4;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white
+           text-spa-black placeholder-gray-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold
+           transition-all duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-pending   { @apply badge bg-yellow-100 text-yellow-800; }
+  .badge-confirmed { @apply badge bg-blue-100 text-blue-800; }
+  .badge-completed { @apply badge bg-green-100 text-green-800; }
+  .badge-cancelled { @apply badge bg-red-100 text-red-800; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F3F4F6; }
+::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B8960C; }
+
+/* Gold shimmer effect */
+.shimmer-gold {
+  background: linear-gradient(90deg, #D4AF37 0%, #F0D060 50%, #D4AF37 100%);
+  background-size: 200% 100%;
+  animation: shimmerMove 2s infinite;
+}
+@keyframes shimmerMove {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* Hero particle dots */
+.hero-pattern {
+  background-image: radial-gradient(circle, rgba(212,175,55,0.15) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
